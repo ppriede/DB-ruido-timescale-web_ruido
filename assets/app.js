@@ -4,7 +4,7 @@
   // scripts/web_ruido_feed.py en el repo DB-ruido; ver PLAN-WEB-RUIDO.md).
   let SLIDES = [];
   const SECS = Math.min(120, Math.max(5,
-    parseInt(new URLSearchParams(location.search).get('secs'), 10) || 60));
+    parseInt(new URLSearchParams(location.search).get('secs'), 10) || 15));
   // En la vitrina pública arranca sola (en la app interna arranca pausada, por desarrollo).
   const AUTOPLAY = true;
   let idx = 0, timer = null, jugando = AUTOPLAY, cargando = false;
@@ -49,7 +49,6 @@
   function verHoja(cual) {
     $('sl-site-view').style.display = cual === 'sitio' ? '' : 'none';
     $('sl-region-view').style.display = cual === 'region' ? '' : 'none';
-    $('sl-estado-view').style.display = cual === 'estado' ? 'flex' : 'none';
   }
 
   async function mostrar(i, primer) {
@@ -65,10 +64,7 @@
     $('sl-select').selectedIndex = idx;
     const slide = SLIDES[idx];
     try {
-      if (slide.t === 'estado') {
-        const r = await fetch('./data/estado.json?v=' + Date.now());
-        pintarEstado(await r.json());
-      } else if (slide.t === 'region') {
+      if (slide.t === 'region') {
         const r = await fetch('./data/region-' + slide.i + '.json?v=' + Date.now());
         pintarRegion(await r.json());
       } else {
@@ -252,44 +248,6 @@
         if (!bounds.isEmpty()) mapaRegion.fitBounds(bounds, { padding: 70, maxZoom: 12.5, duration: 0 });
       }, 80);
     });
-  }
-
-  /* ---------------- Hoja de Estado Red ---------------- */
-
-  function pintarEstado(d) {
-    verHoja('estado');
-    const st = d.stations || [];
-    $('sl-estado-info').textContent = st.length + ' estaciones · actualizado ' + (d.generated_at || '—').replace('T', ' ');
-    // agrupadas por región (el endpoint ya las entrega ordenadas así)
-    const grupos = [];
-    const porRegion = {};
-    st.forEach(s => {
-      const r = s.region || 'Sin región';
-      if (!porRegion[r]) { porRegion[r] = []; grupos.push(r); }
-      porRegion[r].push(s);
-    });
-    $('sl-estado-grid').innerHTML = grupos.map(r =>
-      '<div class="er-region">' +
-        '<div class="er-region-titulo">' + r + '<br><span>' + porRegion[r].length +
-          (porRegion[r].length === 1 ? ' estación' : ' estaciones') + '</span></div>' +
-        '<div class="er-grid">' +
-          porRegion[r].map(s =>
-            '<div class="er-card er-card-' + s.css_class + '">' +
-              '<div class="er-site">' + (s.site_name || '—') + '<br>' +
-                '<span class="er-st" title="' + (s.raw_datetime || '') + '">(' + s.station_id + ')</span></div>' +
-              '<div class="er-age er-age-' + s.css_class + '">' + s.age_str + '</div>' +
-            '</div>').join('') +
-        '</div>' +
-      '</div>'
-    ).join('');
-    const dk = d.disk;
-    $('sl-estado-disk').innerHTML = dk
-      ? '<div class="er-disk-bar"><div class="er-disk-used er-disk-' + dk.css_class +
-        '" style="width:' + dk.used_pct + '%"></div></div>' +
-        '<div class="er-disk-text"><strong>' + dk.free_str + '</strong> disponibles de <strong>' +
-        dk.total_str + '</strong> <span class="er-disk-dim">· ' + dk.used_str + ' usados (' +
-        dk.used_pct_str + ' %)</span></div>'
-      : '';
   }
 
   function conPlotly(cb, intentos = 60) {
