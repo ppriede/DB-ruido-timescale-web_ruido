@@ -182,8 +182,11 @@
         hovertemplate: '%{x|%d/%m %H:%M}<br>%{y:.1f} dBA<extra></extra>',
       }], layout48(), PLOT_CFG);
 
-      Plotly.newPlot('sl-week', (d.weekly.traces || []).map(t => ({
+      // «Hoy» se dibuja ENCIMA de «Semana anterior»: Plotly pinta en el orden del array, así
+      // que se invierte el orden de dibujo y la leyenda se reordena con legendrank.
+      Plotly.newPlot('sl-week', (d.weekly.traces || []).slice().reverse().map(t => ({
         x: t.x, y: t.y, type: 'scatter', mode: 'lines+markers', name: t.name,
+        legendrank: t.name === 'Hoy' ? 1 : 2,
         line: { width: 1.4, color: t.name === 'Hoy' ? TEAL : '#9ca3af' },
         marker: { size: 4, color: t.name === 'Hoy' ? TEAL : '#9ca3af' },
         hovertemplate: t.name + ' · %{x:.1f} h<br>%{y:.1f} dBA<extra></extra>',
