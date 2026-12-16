@@ -1,0 +1,121 @@
+{
+  "version": 8,
+  "name": "ruido-minimal",
+  "sources": {
+    "ofm": {
+      "type": "vector",
+      "url": "https://tiles.openfreemap.org/planet",
+      "attribution": "© OpenFreeMap · © OpenMapTiles · © OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    {
+      "id": "fondo",
+      "type": "background",
+      "paint": {
+        "background-color": "#F1F4F4"
+      }
+    },
+    {
+      "id": "parques",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "park",
+      "paint": {
+        "fill-color": "#D8ECD1"
+      }
+    },
+    {
+      "id": "agua",
+      "type": "fill",
+      "source": "ofm",
+      "source-layer": "water",
+      "paint": {
+        "fill-color": "#B5E0DB"
+      }
+    },
+    {
+      "id": "viajes",
+      "type": "line",
+      "source": "ofm",
+      "source-layer": "waterway",
+      "paint": {
+        "line-color": "#B5E0DB",
+        "line-width": 1.8
+      }
+    },
+    {
+      "id": "vias",
+      "type": "line",
+      "source": "ofm",
+      "source-layer": "transportation",
+      "paint": {
+        "line-color": "#D3DEDE",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.4,
+          14,
+          1.4
+        ]
+      }
+    },
+    {
+      "id": "vias-principales",
+      "type": "line",
+      "source": "ofm",
+      "source-layer": "transportation",
+      "filter": [
+        "in",
+        [
+          "get",
+          "class"
+        ],
+        [
+          "literal",
+          [
+            "motorway",
+            "trunk",
+            "primary"
+          ]
+        ]
+      ],
+      "paint": {
+        "line-color": "#B4C6C6",
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          8,
+          0.6,
+          14,
+          2.4
+        ]
+      }
+    },
+    {
+      "id": "limites",
+      "type": "line",
+      "source": "ofm",
+      "source-layer": "boundary",
+      "paint": {
+        "line-color": "#C2D0D0",
+        "line-width": 0.9,
+        "line-dasharray": [
+          3,
+          2
+        ]
+      }
+    }
+  ]
+}

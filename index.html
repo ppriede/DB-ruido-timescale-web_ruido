@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red de Monitoreo de Ruido Ambiental — Vitrina</title>
+<meta name="description" content="Red de Monitoreo de Ruido Ambiental del Ministerio del Medio Ambiente de Chile: nivel de ruido por sitio, actualizado cada hora.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.css">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/vitrina.css">
+<script src="https://cdn.plot.ly/plotly-2.35.0.min.js"></script>
+<script src="https://unpkg.com/maplibre-gl@5.6.0/dist/maplibre-gl.js"></script>
+</head>
+<body class="kiosk">
+<div class="sl-wrap" id="sl-wrap">
+  <div class="sl-head">
+    <div class="sl-cabecera">
+      <img src="img/logo.png"
+           alt="Ministerio del Medio Ambiente — Gobierno de Chile">
+      <div class="sl-cabecera-txt">Red de Monitoreo de Ruido Ambiental del Ministerio del Medio Ambiente</div>
+    </div>
+    <span class="sl-head-info">—</span>
+  </div>
+
+  <!-- ---------- Hoja de un sitio ---------- -->
+  <div id="sl-site-view">
+    <div class="sl-ficha">
+      <div class="sl-photo" id="sl-photo"><div class="sl-photo-empty">Cargando…</div></div>
+      <div>
+        <h2 class="sl-title" id="sl-title">—</h2>
+        <div class="sl-desc" id="sl-desc"></div>
+        <div class="sl-meta" id="sl-meta"></div>
+      </div>
+    </div>
+
+    <div class="sl-abajo">
+      <div class="sl-box">
+        <div class="sl-box-titulo">Nivel sonoro — últimas 48 h (dBA)</div>
+        <div id="sl-chart" style="height:210px;"></div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-titulo">Ubicación</div>
+        <div class="sl-map-box" id="sl-map"></div>
+      </div>
+    </div>
+
+    <div class="sl-box" style="margin-top:14px;">
+      <div class="sl-box-titulo">Perfil semanal — <span id="sl-week-day"></span> (hoy vs. semana anterior)</div>
+      <div id="sl-week" style="height:210px;"></div>
+    </div>
+  </div>
+
+  <!-- ---------- Hoja de una región ---------- -->
+  <div id="sl-region-view" style="display:none;">
+    <div class="sl-box" style="width:100%;">
+      <div class="sl-region-cab">
+        <span class="sl-region-nombre" id="sl-region-nombre">—</span>
+        <span class="sl-region-n" id="sl-region-n"></span>
+      </div>
+      <div id="sl-region-map"></div>
+      <div class="sl-leyenda" id="sl-leyenda"></div>
+      <div class="sl-region-cards" id="sl-region-cards"></div>
+    </div>
+  </div>
+
+  <!-- ---------- Hoja de Estado Red ---------- -->
+  <div id="sl-estado-view" style="display:none; min-height: calc(100vh - 190px); align-items: center;">
+    <div class="sl-box" style="width:100%;">
+      <div class="sl-box-titulo" style="text-align:center;margin-bottom:10px;">
+        Estado de la red — <span id="sl-estado-info"></span>
+      </div>
+      <div class="er-grupos" id="sl-estado-grid"></div>
+      <div class="er-disk" id="sl-estado-disk"></div>
+    </div>
+  </div>
+</div>
+
+<div class="sl-progress"><div id="sl-progress-bar"></div></div>
+<div class="sl-controls">
+  <div class="sl-clock" id="sl-clock"></div>
+  <button onclick="prev()" title="Anterior (←)">‹</button>
+  <button id="sl-play" onclick="togglePlay()" title="Pausa / continuar (espacio)">▶</button>
+  <button onclick="next()" title="Siguiente (→)">›</button>
+  <span id="sl-counter" style="min-width:60px;text-align:center;"></span>
+  <select id="sl-select" class="sl-select" onchange="irA(this.selectedIndex)" title="Ir a una hoja"></select>
+  <button onclick="pantallaCompleta()" title="Pantalla completa">⛶</button>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>
