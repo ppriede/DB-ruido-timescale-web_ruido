@@ -150,11 +150,9 @@
     if (s.comuna) meta.push('<strong>' + s.comuna + '</strong>');
     if (s.region) meta.push(s.region);
     if (s.station_id) meta.push('Est. ' + s.station_id);
-    meta.push(d.last
-      ? 'último dato ' + d.last.hour + ' · hace ' + d.last.age_str + ' · ' +
-        String(d.last.laeq).replace('.', ',') + ' dBA' +
-        (d.last.nivel ? ' (' + d.last.nivel + ')' : '')
-      : 'sin datos en las últimas 48 h');
+    // Sin hora ni LAeq aquí: los gráficos de abajo ya van con los datos frescos y un
+    // desfase de hora entre ambos se leía como un error. Solo se avisa si no hay datos.
+    if (!d.last) meta.push('sin datos en las últimas 48 h');
     $('sl-meta').innerHTML = meta.join(' · ');
 
     // mapa: un solo marcador
