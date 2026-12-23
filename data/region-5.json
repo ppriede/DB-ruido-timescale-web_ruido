@@ -1,1 +1,1 @@
-{"ok":true,"region":"O'Higgins","escala":"Diurna (7:00 a 23:00)","cortes":[55,65,75],"stations":[{"color":"#6712B2","hour":"23/12 16:00","laeq":77.5,"lat":-34.1691054,"lon":-70.7575806,"name":"Rancagua","nivel":"Alto","site_id":26,"station_id":"02453"}]}
+{"ok":true,"region":"O'Higgins","escala":"Diurna (7:00 a 23:00)","cortes":[55,65,75],"stations":[{"color":"#6712B2","hour":"23/12 16:00","laeq":77.7,"lat":-34.1691054,"lon":-70.7575806,"name":"Rancagua","nivel":"Alto","site_id":26,"station_id":"02453"}]}
